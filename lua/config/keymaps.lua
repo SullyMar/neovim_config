@@ -41,3 +41,7 @@ end, { desc = 'Kill process on port' })
 --shift up/down to move faster
 vim.keymap.set("n", "<S-down>", "10j", { noremap = true, silent = true})
 vim.keymap.set("n", "<S-up>", "10k", { noremap = true, silent = true})
+
+--Popup for error messages
+vim.keymap.set("n", "<leader>er", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+vim.keymap.set("n", "K", vim.diagnostic.open_float)

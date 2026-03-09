@@ -14,7 +14,8 @@ function M.new_project()
     local project_type = prompt("Project type (java/maven/spring)")
     local project_name = prompt("Project name")
     local home = os.getenv("HOME")
-    local project_path = home .. "/projects/learn_java/" .. project_name
+    local project_dir = prompt("Enter project_dir ('java' or 'learn_java')")
+    local project_path = home .. "/projects/" .. project_dir .. "/" .. project_name
     vim.fn.mkdir(project_path, "p")
 
     if project_type == "java" then
@@ -63,7 +64,7 @@ function M.new_project()
         vim.cmd("edit " .. main_file)
     elseif project_type == "maven" then
     -- Maven needs to run in parent directory, not inside project folder
-    local parent_dir = home .. "/projects/learn_java"
+    local parent_dir = home .. "/projects/" .. project_dir
     local current_dir = vim.fn.getcwd()
     vim.fn.chdir(parent_dir)
 
@@ -126,7 +127,7 @@ function M.new_project()
 
     vim.fn.chdir(current_dir)
     elseif project_type == "spring" then
-        local parent_dir = home .. "/projects/learn_java"
+        local parent_dir = home .. "/projects/" .. project_dir
         vim.fn.delete(project_path, "rf")
 
         local curl_result = vim.fn.system({
